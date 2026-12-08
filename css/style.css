@@ -48,6 +48,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 svg { display: block; }
 
 [hidden] { display: none !important; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #000; color: #fff; padding: 8px 12px; }
 .skip-link:focus { left: 8px; }
@@ -147,6 +148,9 @@ html[data-map-tint="noesis"] .page::before { background: var(--c-noesis); }
 .about__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--gutter); margin-top: clamp(48px, 8vw, 117px); padding-bottom: clamp(120px, 18vw, 260px); }
 .about__body { max-width: 480px; justify-self: end; }
 .about__quote { font-family: "freight-big-pro", var(--sans); font-size: clamp(44px, 4.45vw, 64px); font-weight: 700; line-height: 1.2; letter-spacing: -0.025em; }  /* FreightBig Pro Bold, tracking -25 */
+/* hanging punctuation: the opening “ sits outside the text edge so every line aligns on the letters */
+.about__quote { position: relative; }
+.about__quote .hang { position: absolute; right: 100%; }
 .about__body { font-size: 20px; line-height: 1.2; margin-top: 28px; }
 .about__body p + p { margin-top: 1.2em; }
 
